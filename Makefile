@@ -1,20 +1,46 @@
-NAME    = ?
-CC      = cc
-CFLAGS  = -Wall -Wextra -Werror
+NAME        = fractol
+CC          = cc
+CFLAGS      = -Wall -Wextra -Werror -O3
+RM          = rm -f
 
-SRC     = ?
-OBJS 		= $(SRC:.c=.o)
+# @paths
+LIBFT_DIR   = ./lib/libft
+MLX_DIR     = ./lib/mlx
 
+# LIBRARIES
+LIBFT       = $(LIBFT_DIR)/libft.a
+MLX         = $(MLX_DIR)/libmlx.a
+LIBS        = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
+
+# FILES
+SRC         = src/mandelbrot.c
+OBJS        = $(SRC:.c=.o)
+
+# RULES
 all: $(NAME)
 
+$(NAME): $(LIBFT) $(MLX) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
+
+# Recursive make for libft
+$(LIBFT):
+	@make -C $(LIBFT_DIR)
+
+# Recursive make for minilibx
+$(MLX):
+	@make -C $(MLX_DIR)
+
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -I$(LIBFT_DIR) -I$(MLX_DIR) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	@make -C $(LIBFT_DIR) clean
+	@make -C $(MLX_DIR) clean
+	$(RM) $(OBJS)
 
 fclean: clean
-	rm -f $(NAME)
+	@make -C $(LIBFT_DIR) fclean
+	$(RM) $(NAME)
 
 re: fclean all
 
