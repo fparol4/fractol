@@ -16,7 +16,8 @@ void ft_handle_args(t_fractal *f, int argc, char **argv)
         f->julia_r = ft_atof(argv[2]);
         f->julia_i = ft_atof(argv[3]);
     }
-    return (ft_handle_help());
+    else
+        return (ft_handle_help());
 }
 
 void ft_handle_mlx(t_fractal *f)
@@ -25,9 +26,6 @@ void ft_handle_mlx(t_fractal *f)
     f->win = mlx_new_window(f->mlx, W_WIDTH, W_HEIGHT, W_NAME);
     f->img.img = mlx_new_image(f->mlx, W_WIDTH, W_HEIGHT);
     f->img.addr = mlx_get_data_addr(f->img.img, &f->img.bpp, &f->img.line_len, &f->img.endian);
-    f->zoom = W_START_ZOOM;
-    f->shift_x = W_START_SHIFT_X;
-    f->shift_y = W_START_SHIFT_Y;
     ft_render(f);
     mlx_hook(f->win, 2, 1L << 0, ft_handle_keypress, f);
     mlx_hook(f->win, 4, 1L << 2, ft_handle_scroll, f);
@@ -39,6 +37,9 @@ int main(int argc, char *argv[])
 {
 	t_fractal f;
 
+	f.zoom = W_START_ZOOM;
+    f.shift_x = W_START_SHIFT_X;
+    f.shift_y = W_START_SHIFT_Y;
 	ft_handle_args(&f, argc, argv);
-
+	ft_handle_mlx(&f);
 }

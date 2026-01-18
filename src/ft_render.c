@@ -12,7 +12,7 @@ double ft_ratio(t_fractal *f, int z, int size)
     return (z - size / W_CENTER) / (W_SCALE * f->zoom * size);
 }
 
-void render(t_fractal *f)
+void ft_render(t_fractal *f)
 {
     int step;
     t_fractal_px px;

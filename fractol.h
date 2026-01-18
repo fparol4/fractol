@@ -107,6 +107,10 @@ int     ft_handle_scroll(int key, int x, int y, t_fractal *f);
 int     ft_handle_close(t_fractal *f);
 void    ft_handle_help(void);
 
+/* src/ft_render.c */
+void ft_render(t_fractal *f);
+double ft_ratio(t_fractal *f, int z, int size);
+
 /* src/main.c */
 void ft_handle_args(t_fractal *f, int argc, char **argv);
 void ft_init(t_fractal *f);

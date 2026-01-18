@@ -29,7 +29,7 @@ int ft_fractal(t_fractal *f, t_fractal_px px)
 	i = 0;
 	fc.zrs = pow(fc.zr, 2);
 	fc.zis = pow(fc.zi, 2);
-	while (fc.zrs + fc.zis <= 4.0 && i < MAX_ITER)
+	while (fc.zrs + fc.zis <= 4.0 && i < P_MAX_ITER)
 	{
 	    fc.zi = 2 * fc.zr * fc.zi + fc.ci;
 	    fc.zr = fc.zrs - fc.zis + fc.cr;

@@ -6,7 +6,7 @@ int ft_color(int i, double zr, double zi)
     double z_mag_sq;
     t_color color;
 
-    if (i == MAX_ITER)
+    if (i == P_MAX_ITER)
         return (C_BLACK);
     z_mag_sq = pow(zr, 2) + pow(zi, 2);
     i_smooth = i - log(log(z_mag_sq) * 12) * LOG2_INV;
