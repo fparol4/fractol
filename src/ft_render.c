@@ -29,8 +29,10 @@ void ft_render(t_fractal *f)
             px.zr = ft_ratio(f, px.x, W_WIDTH) + f->shift_x;
             *(unsigned int*)px.addr = ft_fractal(f, px);
             px.addr += step;
+            px.x++;
         }
-        ft_printpos(f);
-        mlx_put_image_to_window(f->mlx, f->win, f->img.img, 0, 0);
+        px.y++;
     }
+    ft_printpos(f);
+    mlx_put_image_to_window(f->mlx, f->win, f->img.img, 0, 0);
 }

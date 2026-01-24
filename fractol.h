@@ -28,7 +28,7 @@
 #define W_NAME "Fract'ol"
 #define W_WIDTH 650
 #define W_HEIGHT 450
-#define W_START_ZOOM 0
+#define W_START_ZOOM 1.0
 #define W_START_SHIFT_X 0
 #define W_START_SHIFT_Y 0
 #define W_CENTER 2.0
