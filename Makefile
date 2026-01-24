@@ -1,6 +1,6 @@
 NAME        = fractol
 CC          = cc
-CFLAGS      = -Wall -Wextra -Werror -O3
+CFLAGS      = -Wall -Wextra -Werror -O3 -Ofast
 RM          = rm -f
 
 # @paths
@@ -13,7 +13,12 @@ MLX         = $(MLX_DIR)/libmlx.a
 LIBS        = -L$(LIBFT_DIR) -lft -L$(MLX_DIR) -lmlx -lXext -lX11 -lm
 
 # FILES
-SRC         = src/mandelbrot.c
+SRC         = src/main.c \
+			src/ft_render.c \
+			src/ft_handler.c \
+			src/ft_fractol.c \
+			src/ft_colors.c \
+
 OBJS        = $(SRC:.c=.o)
 
 # RULES

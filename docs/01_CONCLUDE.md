@@ -1,5 +1,5 @@
 -- TO CONCLUDE -- 
-- [ ] Verify the vatof bug
-- [ ] Verify the colors bug
-- [ ] Verify the lag on render
-- [ ] Add the submodules
+- [X] Verify the vatof bug
+- [x] Verify the colors bug
+- [x] Verify the lag on render
+- [x] Add the submodules
