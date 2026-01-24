@@ -27,15 +27,15 @@ int ft_fractal(t_fractal *f, t_fractal_px px)
 		ft_julia(f, &fc, px.zr, px.zi);
 
 	i = 0;
-	fc.zrs = pow(fc.zr, 2);
-	fc.zis = pow(fc.zi, 2);
+	fc.zrs = fc.zr * fc.zr;
+	fc.zis = fc.zi * fc.zi;
 	while (fc.zrs + fc.zis <= 4.0 && i < P_MAX_ITER)
 	{
-	    fc.zi = 2 * fc.zr * fc.zi + fc.ci;
+	    fc.zi = 2.0 * fc.zr * fc.zi + fc.ci;
 	    fc.zr = fc.zrs - fc.zis + fc.cr;
-		fc.zrs = pow(fc.zr, 2);
-		fc.zis = pow(fc.zi, 2);
+		fc.zrs = fc.zr * fc.zr;
+		fc.zis = fc.zi * fc.zi;
 		i++;
 	}
-	return ft_color(i, fc.zr, fc.zi);
+	return (ft_color(i, fc.zr, fc.zi));
 }

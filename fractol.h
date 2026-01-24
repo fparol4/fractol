@@ -35,7 +35,7 @@
 #define W_SCALE 0.25
 
 /* COLORS */
-#define C_CURVE 0.1
+#define C_CURVE 0.5
 #define C_BASE 127.5
 #define C_BLACK 0x000000
 
@@ -68,9 +68,9 @@ typedef struct {
 
 typedef struct
 {
-    int r;
-    int g;
-    int b;
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
 } t_color;
 
 typedef struct
@@ -99,17 +99,13 @@ int ft_fractal(t_fractal *f, t_fractal_px px);
 
 /* src/render.c */
 void    ft_render(t_fractal *f);
-double  ft_ratio(t_fractal *f, int z, int size);
+double  ft_ratio(int z, int size, int zoom);
 
 /* src/handler.c */
 int     ft_handle_keypress(int key, t_fractal *f);
 int     ft_handle_scroll(int key, int x, int y, t_fractal *f);
 int     ft_handle_close(t_fractal *f);
 void    ft_handle_help(void);
-
-/* src/ft_render.c */
-void ft_render(t_fractal *f);
-double ft_ratio(t_fractal *f, int z, int size);
 
 /* src/main.c */
 void ft_handle_args(t_fractal *f, int argc, char **argv);

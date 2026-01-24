@@ -15,14 +15,18 @@ void ft_handle_help(void)
 
 int ft_handle_close(t_fractal *f)
 {
-	if (f->img.img)
-		mlx_destroy_image(f->mlx, f->img.img);
-	if (f->win)
-		mlx_destroy_window(f->mlx, f->win);
-	mlx_destroy_display(f->mlx);
-	free(f->mlx);
-	exit(0);
-	return (0);
+    if (!f)
+        exit(0);
+    if (f->img.img && f->mlx)
+        mlx_destroy_image(f->mlx, f->img.img);
+    if (f->win && f->mlx)
+        mlx_destroy_window(f->mlx, f->win);
+    if (f->mlx)
+    {
+        mlx_destroy_display(f->mlx);
+        free(f->mlx);
+    }
+    exit(0);
 }
 
 int ft_handle_keypress(int key, t_fractal *f)
@@ -57,14 +61,14 @@ int ft_handle_scroll(int key, int x, int y, t_fractal *f)
     double m_re;
     double m_im;
 
-    m_re = ft_ratio(f, x, W_WIDTH) + f->shift_x;
-    m_im = ft_ratio(f, y, W_HEIGHT) + f->shift_y;
+    m_re = ft_ratio(x, W_WIDTH, f->zoom) + f->shift_x;
+    m_im = ft_ratio(y, W_HEIGHT, f->zoom) + f->shift_y;
     if (key == K_SCROLL_UP)
         f->zoom *= 1.1;
     else if (key == K_SCROLL_DOWN)
         f->zoom *= 0.9;
-    f->shift_x = m_re - ft_ratio(f, x, W_WIDTH);
-    f->shift_y = m_im - ft_ratio(f, y, W_HEIGHT);
+    f->shift_x = m_re - ft_ratio(x, W_WIDTH, f->zoom);
+    f->shift_y = m_im - ft_ratio(y, W_HEIGHT, f->zoom);
     ft_render(f);
     return (0);
 }
