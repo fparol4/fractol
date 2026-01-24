@@ -1,5 +1,10 @@
 #include "../lib/libft/libft.h"
 #include "../lib/mlx/mlx.h"
+#include <complex.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <math.h>
+#include <unistd.h>
 
 #define NAME "Fractol_Final"
 #define WIDTH 800
@@ -62,7 +67,7 @@ static int is_valid_float(char *str)
     return (digit);
 }
 
-static double ft_atof(char *str)
+double ft_atof(char *str)
 {
     double val = 0.0;
     double dec = 0.1;

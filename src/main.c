@@ -23,6 +23,9 @@ void ft_handle_args(t_fractal *f, int argc, char **argv)
 void ft_handle_mlx(t_fractal *f)
 {
     f->mlx = mlx_init();
+    f->zoom = W_START_ZOOM;
+    f->shift_x = W_START_SHIFT_X;
+    f->shift_y = W_START_SHIFT_Y;
     f->win = mlx_new_window(f->mlx, W_WIDTH, W_HEIGHT, W_NAME);
     f->img.img = mlx_new_image(f->mlx, W_WIDTH, W_HEIGHT);
     f->img.addr = mlx_get_data_addr(f->img.img, &f->img.bpp, &f->img.line_len, &f->img.endian);
@@ -35,9 +38,6 @@ int main(int argc, char *argv[])
 {
 	t_fractal f;
 
-	f.zoom = W_START_ZOOM;
-    f.shift_x = W_START_SHIFT_X;
-    f.shift_y = W_START_SHIFT_Y;
 	ft_handle_args(&f, argc, argv);
 	ft_handle_mlx(&f);
 	ft_render(&f);

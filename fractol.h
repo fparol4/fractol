@@ -75,20 +75,20 @@ typedef struct
 
 typedef struct
 {
-	int zr;
-	int zi;
-	int cr;
-	int ci;
-	int zrs;
-	int zis;
+	double zr;
+	double zi;
+	double cr;
+	double ci;
+	double zrs;
+	double zis;
 } t_fractal_complex;
 
 typedef struct
 {
     int x;
     int y;
-    int zr;
-    int zi;
+    double zr;
+    double zi;
     char *addr;
 } t_fractal_px;
 
