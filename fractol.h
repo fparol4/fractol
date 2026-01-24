@@ -25,7 +25,7 @@
 # include "lib/mlx/mlx.h"
 
 /* PROGRAM */
-# define P_MAX_ITER 50
+# define P_MAX_ITER 300
 # define P_MANDELBROT "mandelbrot"
 # define P_JULIA "julia"
 

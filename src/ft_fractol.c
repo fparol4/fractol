@@ -34,9 +34,9 @@ int	ft_fractal(t_fractal *f, t_fractal_px px)
 	t_fractal_complex	fc;
 
 	if (f->mode == 0)
-		ft_mandelbrot(&fc, px.zr, px.zi);
+		ft_mandelbrot(&fc, px.zr, -px.zi);
 	else
-		ft_julia(f, &fc, px.zr, px.zi);
+		ft_julia(f, &fc, px.zr, -px.zi);
 	i = 0;
 	fc.zrs = fc.zr * fc.zr;
 	fc.zis = fc.zi * fc.zi;
